@@ -1,0 +1,161 @@
+/* Auth pages: panel left (460px), hero image right (wide) — same mirror as EN layout */
+[dir='rtl'] .auth-page {
+  grid-template-columns: 460px 1fr;
+}
+
+[dir='rtl'] .auth-panel {
+  order: 1;
+  text-align: start;
+  font-family: 'Segoe UI', Tahoma, 'Arial', sans-serif;
+}
+
+[dir='rtl'] .auth-bg {
+  order: 2;
+}
+
+[dir='rtl'] .auth-bg::after {
+  background: linear-gradient(to left, transparent 60%, var(--bg));
+}
+
+[dir='rtl'] .auth-panel h1,
+[dir='rtl'] .auth-sub,
+[dir='rtl'] .auth-form-box,
+[dir='rtl'] .auth-form-box h2,
+[dir='rtl'] .auth-form-box > p,
+[dir='rtl'] .auth-field {
+  text-align: start;
+}
+
+[dir='rtl'] .auth-field-row {
+  flex-direction: row-reverse;
+}
+
+[dir='rtl'] .auth-field input[type='email'] {
+  direction: ltr;
+  text-align: start;
+}
+
+[dir='rtl'] .auth-footer-links {
+  justify-content: flex-start;
+}
+/* Dashboard: swap sidebar to the right without squeezing main content */
+[dir='rtl'] .dash-layout {
+  grid-template-columns: 1fr 260px;
+}
+
+[dir='rtl'] .dash-sidebar {
+  order: 2;
+}
+
+[dir='rtl'] .dash-main {
+  order: 1;
+}
+
+[dir='rtl'] .dash-profile {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+[dir='rtl'] .dash-nav {
+  align-items: stretch;
+}
+
+[dir='rtl'] .dash-nav-item {
+  flex-direction: row-reverse;
+  text-align: right;
+  justify-content: flex-start;
+}
+
+[dir='rtl'] .dash-greeting {
+  flex-direction: row-reverse;
+}
+
+[dir='rtl'] .dash-greeting-copy,
+[dir='rtl'] .dash-greeting > div {
+  text-align: right;
+}
+
+[dir='rtl'] .dash-weather {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+[dir='rtl'] .dash-booking-item {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+[dir='rtl'] .dash-time {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir='rtl'] .dash-insights-item {
+  direction: rtl;
+}
+
+[dir='rtl'] .dash-bar-fill {
+  background: linear-gradient(to left, var(--primary), var(--primary-strong));
+}
+
+[dir='rtl'] .showcase-card-arrow {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .platform-reporter {
+  right: auto;
+  left: 1.5rem;
+}
+
+[dir='rtl'] .platform-reporter-panel {
+  right: auto;
+  left: 0;
+}
+
+[dir='rtl'] .lang-switcher {
+  flex-direction: row-reverse;
+}
+
+[dir='rtl'] .hero-nav-inner {
+  flex-direction: row-reverse;
+}
+
+[dir='rtl'] .hero-links {
+  flex-direction: row-reverse;
+}
+
+[dir='rtl'] .hero-actions {
+  flex-direction: row-reverse;
+}
+
+[dir='rtl'] .mobile-menu {
+  text-align: right;
+}
+
+@media (max-width: 1024px) {
+  [dir='rtl'] .dash-layout {
+    grid-template-columns: 1fr;
+  }
+
+  [dir='rtl'] .dash-sidebar {
+    order: 0;
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+  }
+
+  [dir='rtl'] .dash-main {
+    order: 1;
+  }
+
+  [dir='rtl'] .dash-nav {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  [dir='rtl'] .platform-reporter {
+    left: 1rem;
+    right: auto;
+  }
+}

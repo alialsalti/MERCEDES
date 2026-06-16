@@ -1,0 +1,368 @@
+/* ---- Test Drive Booking ---- */
+.tdb-page {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 5rem 0 4rem;
+  color: var(--text);
+}
+
+.tdb-hero {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.tdb-hero h1 {
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  margin: 0.5rem 0 1rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+}
+
+.tdb-hero-sub {
+  color: var(--muted);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* Stepper */
+.tdb-stepper {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.tdb-stepper::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: var(--border);
+}
+
+.tdb-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  flex: 1;
+  max-width: 180px;
+  z-index: 1;
+}
+
+.tdb-step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+}
+
+.tdb-step.active .tdb-step-circle {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(0, 181, 244, 0.4);
+}
+
+.tdb-step.active {
+  color: var(--text);
+}
+
+.tdb-step.done .tdb-step-circle {
+  border-color: rgba(0, 181, 244, 0.5);
+  background: rgba(0, 181, 244, 0.15);
+  color: var(--primary);
+}
+
+/* Section */
+.tdb-section {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.tdb-section-title {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 300;
+  font-size: 2rem;
+  margin: 0;
+}
+
+.tdb-section-sub {
+  color: var(--muted);
+  margin: -1.5rem 0 0;
+  line-height: 1.7;
+}
+
+/* Model Grid */
+.tdb-model-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.tdb-model-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.tdb-model-card:hover {
+  border-color: rgba(0, 181, 244, 0.4);
+  transform: translateY(-4px);
+}
+
+.tdb-model-card.selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 30px rgba(0, 181, 244, 0.25);
+}
+
+.tdb-model-img {
+  width: 100%;
+  padding-top: 60%;
+  background-size: cover;
+  background-position: center;
+}
+
+.tdb-model-info {
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tdb-model-label {
+  font-size: 0.7rem;
+  color: var(--primary);
+}
+
+.tdb-model-info strong {
+  font-size: 0.95rem;
+}
+
+.tdb-checkmark {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  color: var(--primary);
+  font-size: 1.3rem;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+}
+
+/* Config card */
+.tdb-config-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.5rem;
+}
+
+.tdb-config-card h3 {
+  margin: 0 0 1rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.tdb-config-rows { display: flex; flex-direction: column; gap: 0.75rem; }
+.tdb-config-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-size: 0.9rem;
+}
+.tdb-config-row span { color: var(--muted); }
+.tdb-config-row strong { font-weight: 500; }
+
+.tdb-config-note {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 1rem 0 0;
+}
+
+/* Concierge */
+.tdb-concierge {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: rgba(0, 181, 244, 0.07);
+  border: 1px solid rgba(0, 181, 244, 0.2);
+  border-radius: 16px;
+}
+
+.tdb-concierge .material-symbols-outlined {
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+.tdb-concierge h4, .tdb-concierge p { margin: 0; }
+.tdb-concierge p { color: var(--muted); font-size: 0.85rem; }
+.tdb-concierge .btn { margin-left: auto; flex-shrink: 0; }
+
+/* Dealer list */
+.tdb-dealer-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.tdb-dealer-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+.tdb-dealer-card:hover { border-color: rgba(0,181,244,0.4); transform: translateX(4px); }
+.tdb-dealer-card.selected { border-color: var(--primary); }
+.tdb-dealer-card strong { display: block; font-size: 0.95rem; }
+.tdb-dealer-card p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.tdb-dealer-icon { color: var(--primary); }
+.tdb-dealer-card .tdb-checkmark { position: static; background: none; }
+
+/* Date time */
+.tdb-datetime-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.tdb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.tdb-field input, .tdb-field select {
+  padding: 0.75rem 1rem;
+  background-color: #141414;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.tdb-field select option {
+  background-color: #141414;
+  color: #f3f4f6;
+}
+.tdb-field input:focus, .tdb-field select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* Contact form */
+.tdb-contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+.tdb-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.tdb-summary-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+.tdb-summary-box h4 {
+  margin: 0 0 1rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.tdb-consent {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.tdb-consent input { margin-top: 3px; flex-shrink: 0; accent-color: var(--primary); }
+.tdb-consent a { color: var(--primary); }
+
+/* Nav buttons */
+.tdb-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.tdb-nav .btn.primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.tdb-step-hint {
+  margin: 1rem 0 0;
+  padding: 0.85rem 1rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--muted);
+  background: rgba(0, 181, 244, 0.08);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.tdb-step-hint--warn {
+  background: rgba(255, 180, 0, 0.12);
+  border-color: rgba(255, 180, 0, 0.35);
+}
+
+.tdb-step-hint code {
+  font-size: 0.82em;
+}
+
+.tdb-required {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* Success */
+.tdb-success {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  gap: 1rem;
+}
+.tdb-success-icon { font-size: 4rem; color: var(--primary); }
+.tdb-success h2 {
+  font-size: 2.5rem;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+}
+.tdb-success p { color: var(--muted); }
+.tdb-success-detail { font-weight: 600; color: var(--text); }
+
+@media (max-width: 640px) {
+  .tdb-datetime-row, .tdb-form-row { grid-template-columns: 1fr; }
+  .tdb-stepper::before { display: none; }
+}
